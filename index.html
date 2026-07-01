@@ -1178,13 +1178,15 @@ void main(void)\r
 
   // ---- board geometry ----
   const COLS = 7, ROWS = 7;
-  const BOARD_X = 22, BOARD_Y = 150;
+  const BOARD_X = 22;
   const BOARD_W = W - BOARD_X * 2;
   const CELL = BOARD_W / COLS;            // ~62
   const BOARD_H = CELL * ROWS;
 
-  const TASK_Y = BOARD_Y + BOARD_H + 22;
-  const TASK_H = H - TASK_Y - 18;
+  // 주문 카드를 상단(HUD 아래)으로 올리고 보드는 그 아래로 재배치
+  const TASK_Y = 150;
+  const TASK_H = 200;
+  const BOARD_Y = TASK_Y + TASK_H + 22;
 
   // ---- state ----
   const state = {
